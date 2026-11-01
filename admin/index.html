@@ -10214,6 +10214,10 @@
 
 		html.dark-mode #subCustomEditor textarea {
 			caret-color: #3b82f6;
+			/* 暗色通用表单规则（html.dark-mode .form-group textarea）会给正文刷不透明底
+			   （--input-bg→--ant-bg-container），把 z-index 更低的 .line-highlight 高亮层整个盖住，
+			   导致暗色模式下「看不到内容」。正文必须保持透明，文字由高亮层透出（与浅色行为一致）。 */
+			background: transparent !important;
 		}
 
 		#subCustomEditor textarea::selection {
