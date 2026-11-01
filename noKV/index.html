@@ -578,6 +578,299 @@
                 transition-duration: 0.01ms !important
             }
         }
+        /* ============================================================
+           Ant Design 5 视觉层 —— 仅覆盖外观，不改动 DOM / JS 行为
+           令牌参考 https://ant.design/docs/react/customize-theme-cn
+           ============================================================ */
+        :root {
+            --ant-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+            --ant-primary: #1677ff;
+            --ant-primary-hover: #4096ff;
+            --ant-primary-active: #0958d9;
+            --ant-primary-bg: #e6f4ff;
+            --ant-success: #52c41a;
+            --ant-warning: #faad14;
+            --ant-error: #ff4d4f;
+            --ant-error-text: #cf1322;
+
+            --ant-text: rgba(0, 0, 0, 0.88);
+            --ant-text-secondary: rgba(0, 0, 0, 0.65);
+            --ant-text-tertiary: rgba(0, 0, 0, 0.45);
+            --ant-text-quaternary: rgba(0, 0, 0, 0.25);
+
+            --ant-border: #d9d9d9;
+            --ant-border-secondary: #f0f0f0;
+            --ant-bg-layout: #f5f5f5;
+            --ant-bg-container: #ffffff;
+            --ant-bg-elevated: #ffffff;
+            --ant-fill-secondary: rgba(0, 0, 0, 0.06);
+            --ant-fill-tertiary: rgba(0, 0, 0, 0.04);
+
+            --ant-radius-sm: 4px;
+            --ant-radius: 6px;
+            --ant-radius-lg: 8px;
+
+            --ant-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+            --ant-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        html.dark-mode {
+            --ant-primary: #1668dc;
+            --ant-primary-hover: #3c89e8;
+            --ant-primary-active: #1554ad;
+            --ant-primary-bg: #111a2c;
+            --ant-success: #49aa19;
+            --ant-warning: #d89614;
+            --ant-error: #dc4446;
+            --ant-error-text: #e86e6e;
+
+            --ant-text: rgba(255, 255, 255, 0.85);
+            --ant-text-secondary: rgba(255, 255, 255, 0.65);
+            --ant-text-tertiary: rgba(255, 255, 255, 0.45);
+            --ant-text-quaternary: rgba(255, 255, 255, 0.25);
+
+            --ant-border: #424242;
+            --ant-border-secondary: #303030;
+            --ant-bg-layout: #000000;
+            --ant-bg-container: #141414;
+            --ant-bg-elevated: #1f1f1f;
+            --ant-fill-secondary: rgba(255, 255, 255, 0.12);
+            --ant-fill-tertiary: rgba(255, 255, 255, 0.08);
+
+            --ant-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.16), 0 1px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+            --ant-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.32), 0 3px 6px -4px rgba(0, 0, 0, 0.48), 0 9px 28px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 兼容页面既有变量 */
+        :root,
+        html.dark-mode {
+            --admin-bg-base: var(--ant-bg-layout);
+            --bg-primary: var(--ant-bg-container);
+            --bg-secondary: var(--ant-bg-elevated);
+            --card-glass: var(--ant-bg-container);
+            --text-primary: var(--ant-text);
+            --text-secondary: var(--ant-text-secondary);
+            --text-muted: var(--ant-text-tertiary);
+            --border-color: var(--ant-border);
+            --border-light: var(--ant-border-secondary);
+            --input-bg: var(--ant-bg-container);
+            --input-border: var(--ant-border);
+            --overlay-bg: var(--ant-bg-layout);
+            --accent-a: var(--ant-primary);
+            --accent-b: var(--ant-primary);
+            --accent-grad: var(--ant-primary);
+            --focus: var(--ant-primary);
+            --banner-warn-bg: #fff2f0;
+            --banner-warn-border: #ffccc7;
+            --banner-warn-text: var(--ant-error-text);
+            --chip-bg: var(--ant-fill-tertiary);
+            --chip-text: var(--ant-text);
+            --shadow-card: var(--ant-shadow);
+            --icon-glow: none;
+        }
+
+        html.dark-mode {
+            --banner-warn-bg: rgba(220, 68, 70, 0.12);
+            --banner-warn-border: rgba(220, 68, 70, 0.35);
+        }
+
+        body {
+            font-family: var(--ant-font);
+            background: var(--ant-bg-layout);
+            color: var(--ant-text);
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #blur-overlay {
+            background: var(--ant-bg-layout);
+            animation: none;
+            opacity: 1;
+        }
+
+        /* 卡片：Ant Design Card */
+        .page-wrapper {
+            padding: 24px;
+        }
+
+        .card-container {
+            background: var(--ant-bg-container);
+            border: 1px solid var(--ant-border-secondary);
+            border-radius: var(--ant-radius-lg);
+            box-shadow: var(--ant-shadow);
+            padding: 40px 32px;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            animation-duration: 0.4s;
+            animation-delay: 0.1s;
+        }
+
+        .card-container::before {
+            display: none;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--ant-primary);
+            box-shadow: none;
+            animation: none;
+        }
+
+        .page-icon.warn {
+            background: var(--ant-warning);
+            box-shadow: none;
+        }
+
+        .page-icon.danger {
+            background: var(--ant-error);
+            box-shadow: none;
+        }
+
+        .page-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .page-title,
+        html.dark-mode .page-title {
+            font-family: var(--ant-font);
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: 0;
+            color: var(--ant-text);
+            margin: 0;
+        }
+
+        /* 取消原亮色渐变文字，改为 Ant Design 标题色 */
+        html:not(.dark-mode) .page-title {
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        /* 警示横幅：Ant Design Alert（error） */
+        .error-banner {
+            display: block;
+            margin-top: 0;
+            padding: 8px 12px;
+            border: 1px solid #ffccc7;
+            border-left: 4px solid var(--ant-error);
+            border-radius: var(--ant-radius);
+            background: #fff2f0;
+            color: var(--ant-text);
+            font-family: var(--ant-font);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5714;
+            text-align: left;
+            animation: none;
+        }
+
+        html.dark-mode .error-banner {
+            background: rgba(220, 68, 70, 0.12);
+            border-color: rgba(220, 68, 70, 0.35);
+            border-left-color: var(--ant-error);
+        }
+
+        /* 变量名：Ant Design Tag */
+        .code-chip {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 20px;
+            padding: 0 7px;
+            margin: 0 2px;
+            border-radius: var(--ant-radius-sm);
+            background: var(--ant-fill-tertiary);
+            border: 1px solid var(--ant-border-secondary);
+            color: var(--ant-text);
+            white-space: nowrap;
+        }
+
+        .footer-hint {
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--ant-text-tertiary);
+            animation: none;
+        }
+
+        .footer-hint a {
+            color: var(--ant-primary);
+            font-weight: 400;
+        }
+
+        .footer-hint a:hover {
+            color: var(--ant-primary-hover);
+            text-decoration: none;
+        }
+
+        /* 主题切换：Ant Design Button（default） */
+        .theme-fab {
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--ant-border);
+            border-radius: var(--ant-radius);
+            background: var(--ant-bg-container);
+            color: var(--ant-text-secondary);
+            box-shadow: var(--ant-shadow-sm);
+        }
+
+        .theme-fab:hover {
+            color: var(--ant-primary);
+            border-color: var(--ant-primary);
+            transform: none;
+        }
+
+        .theme-fab:active {
+            color: var(--ant-primary-active);
+            border-color: var(--ant-primary-active);
+        }
+
+        .theme-fab svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .page-wrapper {
+                padding: 16px;
+            }
+
+            .card-container {
+                padding: 32px 20px;
+            }
+
+            .page-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 10px;
+            }
+
+            .page-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .page-title,
+            html.dark-mode .page-title {
+                font-size: 22px;
+            }
+
+            .theme-fab {
+                top: 12px;
+                right: 12px;
+            }
+        }
     </style>
 </head>
 
