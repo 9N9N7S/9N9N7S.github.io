@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-02",
+      "scope": "page",
+      "brief": "BestCF admin · retheme to Claude warm palette, rewrite light + dark, modernize components",
+      "genre": "modern-minimal",
+      "macrostructure": "Workbench (admin) / Centered Card (auth + status pages)",
+      "theme": "custom",
+      "axes": ["light", "humanist-sans", "warm-clay"],
+      "fonts": ["Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei"],
+      "accent": "#b05534 / #d97757",
+      "surfaces": ["#f7f4ed", "#fffdfa", "#171614", "#201f1d"],
+      "pages": ["admin/index.html", "login/index.html", "noADMIN/index.html", "noKV/index.html"],
+      "system": ["design.md", "tokens.css"],
+      "notes": "Token-layer retheme; DOM, copy, routes and business logic unchanged. Embedded online-optimize template retokenized separately."
+    }
+  ]
+}

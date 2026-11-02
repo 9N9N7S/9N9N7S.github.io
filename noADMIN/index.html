@@ -583,63 +583,85 @@
 		   令牌参考 https://ant.design/docs/react/customize-theme-cn
 		   ============================================================ */
 		:root {
-			--ant-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+			--ant-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
 
-			--ant-primary: #1677ff;
-			--ant-primary-hover: #4096ff;
-			--ant-primary-active: #0958d9;
-			--ant-primary-bg: #e6f4ff;
-			--ant-success: #52c41a;
-			--ant-warning: #faad14;
-			--ant-error: #ff4d4f;
-			--ant-error-text: #cf1322;
+			--ant-primary: #b05534;
+			--ant-primary-hover: #9c482b;
+			--ant-primary-active: #883e25;
+			--ant-primary-bg: #f7ede8;
+			--ant-primary-border: #e6c8b9;
+			--ant-primary-fill: #b05534;
+			--ant-primary-fill-hover: #9c482b;
+			--ant-primary-fill-active: #883e25;
+			--ant-primary-fill-ink: #fff9f5;
+			--ant-accent: #d97757;
+			--ant-accent-soft: rgba(217, 119, 87, 0.12);
+			--ant-success: #3f7a54;
+			--ant-warning: #9a6a1f;
+			--ant-error: #b0473f;
+			--ant-error-text: #b0473f;
+			--ant-error-bg: #faefed;
+			--ant-error-border: #e8c7c2;
 
-			--ant-text: rgba(0, 0, 0, 0.88);
-			--ant-text-secondary: rgba(0, 0, 0, 0.65);
-			--ant-text-tertiary: rgba(0, 0, 0, 0.45);
-			--ant-text-quaternary: rgba(0, 0, 0, 0.25);
+			--ant-text: #26241f;
+			--ant-text-secondary: #6e685f;
+			--ant-text-tertiary: #7a7369;
+			--ant-text-quaternary: #a39c90;
 
-			--ant-border: #d9d9d9;
-			--ant-border-secondary: #f0f0f0;
-			--ant-bg-layout: #f5f5f5;
-			--ant-bg-container: #ffffff;
-			--ant-bg-elevated: #ffffff;
-			--ant-fill-secondary: rgba(0, 0, 0, 0.06);
-			--ant-fill-tertiary: rgba(0, 0, 0, 0.04);
+			--ant-border: #e1ddd2;
+			--ant-border-secondary: #ede9e0;
+			--ant-bg-layout: #f7f4ed;
+			--ant-bg-container: #fdfcf9;
+			--ant-bg-elevated: #fffdfa;
+			--ant-fill-secondary: rgba(38, 36, 31, 0.075);
+			--ant-fill-tertiary: rgba(38, 36, 31, 0.045);
+			--ant-fill-quaternary: rgba(38, 36, 31, 0.025);
 
-			--ant-radius-sm: 4px;
-			--ant-radius: 6px;
-			--ant-radius-lg: 8px;
+			--ant-radius-sm: 8px;
+			--ant-radius: 10px;
+			--ant-radius-lg: 14px;
 
-			--ant-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
-			--ant-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+			--ant-shadow-sm: 0 1px 2px rgba(38, 33, 26, 0.04), 0 4px 12px -6px rgba(38, 33, 26, 0.08);
+			--ant-shadow: 0 12px 40px -20px rgba(38, 33, 26, 0.28), 0 2px 8px rgba(38, 33, 26, 0.05);
+			--ant-ring: rgba(176, 85, 52, 0.18);
 		}
 
 		html.dark-mode {
-			--ant-primary: #1668dc;
-			--ant-primary-hover: #3c89e8;
-			--ant-primary-active: #1554ad;
-			--ant-primary-bg: #111a2c;
-			--ant-success: #49aa19;
-			--ant-warning: #d89614;
-			--ant-error: #dc4446;
-			--ant-error-text: #e86e6e;
+			--ant-primary: #e08663;
+			--ant-primary-hover: #e99b7d;
+			--ant-primary-active: #d97757;
+			--ant-primary-bg: rgba(217, 119, 87, 0.14);
+			--ant-primary-border: rgba(217, 119, 87, 0.34);
+			--ant-primary-fill: #d97757;
+			--ant-primary-fill-hover: #e28a6c;
+			--ant-primary-fill-active: #c96b4b;
+			--ant-primary-fill-ink: #241e19;
+			--ant-accent: #d97757;
+			--ant-accent-soft: rgba(217, 119, 87, 0.16);
+			--ant-success: #86c79c;
+			--ant-warning: #e3b666;
+			--ant-error: #e88b81;
+			--ant-error-text: #e88b81;
+			--ant-error-bg: rgba(232, 139, 129, 0.12);
+			--ant-error-border: rgba(232, 139, 129, 0.32);
 
-			--ant-text: rgba(255, 255, 255, 0.85);
-			--ant-text-secondary: rgba(255, 255, 255, 0.65);
-			--ant-text-tertiary: rgba(255, 255, 255, 0.45);
-			--ant-text-quaternary: rgba(255, 255, 255, 0.25);
+			--ant-text: #f2efe9;
+			--ant-text-secondary: #b7b1a7;
+			--ant-text-tertiary: #948e84;
+			--ant-text-quaternary: #6e6960;
 
-			--ant-border: #424242;
-			--ant-border-secondary: #303030;
-			--ant-bg-layout: #000000;
-			--ant-bg-container: #141414;
-			--ant-bg-elevated: #1f1f1f;
-			--ant-fill-secondary: rgba(255, 255, 255, 0.12);
-			--ant-fill-tertiary: rgba(255, 255, 255, 0.08);
+			--ant-border: #3a3631;
+			--ant-border-secondary: #302d29;
+			--ant-bg-layout: #171614;
+			--ant-bg-container: #201f1d;
+			--ant-bg-elevated: #262523;
+			--ant-fill-secondary: rgba(242, 239, 233, 0.085);
+			--ant-fill-tertiary: rgba(242, 239, 233, 0.055);
+			--ant-fill-quaternary: rgba(242, 239, 233, 0.03);
 
-			--ant-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.16), 0 1px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px 0 rgba(0, 0, 0, 0.08);
-			--ant-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.32), 0 3px 6px -4px rgba(0, 0, 0, 0.48), 0 9px 28px 8px rgba(0, 0, 0, 0.2);
+			--ant-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 14px -8px rgba(0, 0, 0, 0.45);
+			--ant-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.75), 0 2px 10px rgba(0, 0, 0, 0.3);
+			--ant-ring: rgba(224, 134, 99, 0.24);
 		}
 
 		/* 兼容页面既有变量 */
@@ -661,8 +683,8 @@
 			--accent-b: var(--ant-primary);
 			--accent-grad: var(--ant-primary);
 			--focus: var(--ant-primary);
-			--banner-warn-bg: #fff2f0;
-			--banner-warn-border: #ffccc7;
+			--banner-warn-bg: var(--ant-error-bg);
+			--banner-warn-border: var(--ant-error-border);
 			--banner-warn-text: var(--ant-error-text);
 			--chip-bg: var(--ant-fill-tertiary);
 			--chip-text: var(--ant-text);
@@ -671,8 +693,8 @@
 		}
 
 		html.dark-mode {
-			--banner-warn-bg: rgba(220, 68, 70, 0.12);
-			--banner-warn-border: rgba(220, 68, 70, 0.35);
+			--banner-warn-bg: var(--ant-error-bg);
+			--banner-warn-border: var(--ant-error-border);
 		}
 
 		body {
@@ -760,11 +782,11 @@
 		.error-banner {
 			display: block;
 			margin-top: 0;
-			padding: 8px 12px;
-			border: 1px solid #ffccc7;
-			border-left: 4px solid var(--ant-error);
-			border-radius: var(--ant-radius);
-			background: #fff2f0;
+			padding: 10px 12px;
+			border: 1px solid var(--ant-error-border);
+			border-left: 3px solid var(--ant-error);
+			border-radius: 10px;
+			background: var(--ant-error-bg);
 			color: var(--ant-text);
 			font-family: var(--ant-font);
 			font-size: 14px;
@@ -775,8 +797,8 @@
 		}
 
 		html.dark-mode .error-banner {
-			background: rgba(220, 68, 70, 0.12);
-			border-color: rgba(220, 68, 70, 0.35);
+			background: var(--ant-error-bg);
+			border-color: var(--ant-error-border);
 			border-left-color: var(--ant-error);
 		}
 
@@ -869,6 +891,112 @@
 			.theme-fab {
 				top: 12px;
 				right: 12px;
+			}
+		}
+
+		/* ============================================================
+		   Claude 视觉精修 —— 状态提示卡
+		   暖调纸面 / 陶土强调 / 克制的圆角与阴影
+		   Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5
+		   ============================================================ */
+		html,
+		body {
+			overflow-x: clip;
+		}
+
+		body {
+			-webkit-font-smoothing: antialiased;
+			text-rendering: optimizeLegibility;
+		}
+
+		.page-wrapper {
+			padding: clamp(16px, 4vw, 32px);
+		}
+
+		.card-container {
+			max-width: 440px;
+			border-radius: 16px;
+			padding: clamp(28px, 5vw, 40px) clamp(22px, 5vw, 32px);
+			border: 1px solid var(--ant-border-secondary);
+			box-shadow: var(--ant-shadow);
+		}
+
+		.page-header {
+			margin-bottom: 22px;
+		}
+
+		.page-icon {
+			width: 52px;
+			height: 52px;
+			border-radius: 14px;
+			box-shadow: none;
+		}
+
+		.page-icon.warn {
+			background: var(--ant-warning);
+		}
+
+		.page-icon.danger {
+			background: var(--ant-error);
+		}
+
+		.page-icon svg {
+			width: 24px;
+			height: 24px;
+		}
+
+		.page-icon svg path {
+			fill: var(--ant-primary-fill-ink) !important;
+		}
+
+		.page-title,
+		html.dark-mode .page-title {
+			font-size: 23px;
+			font-weight: 600;
+			line-height: 1.3;
+			letter-spacing: -0.02em;
+		}
+
+		.error-banner {
+			font-size: 13px;
+			line-height: 1.65;
+		}
+
+		.code-chip {
+			border-radius: 6px;
+			background: var(--ant-fill-tertiary);
+			border-color: var(--ant-border);
+			color: var(--ant-text);
+		}
+
+		.footer-hint {
+			margin-top: 22px;
+			font-size: 13px;
+		}
+
+		.theme-fab {
+			width: 36px;
+			height: 36px;
+			border-radius: 10px;
+			background: var(--ant-bg-container);
+		}
+
+		a:focus-visible {
+			outline: 2px solid var(--ant-primary);
+			outline-offset: 2px;
+			border-radius: 4px;
+		}
+
+		@media (max-width: 480px) {
+			.card-container {
+				max-width: 100%;
+				border-radius: 16px;
+				padding: 28px 20px;
+			}
+
+			.page-title,
+			html.dark-mode .page-title {
+				font-size: 21px;
 			}
 		}
 	</style>

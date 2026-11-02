@@ -1,0 +1,221 @@
+/* Hallmark · design tokens · BestCF · Claude warm family
+ * Light + dark surfaces share one hue anchor (85 warm / 75 ink / 40 clay).
+ * Every colour, font, space, radius, shadow and easing used by the pages.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-paper:            oklch(96.6% 0.012 85);
+  --color-paper-2:          oklch(99% 0.005 85);
+  --color-paper-3:          oklch(94.5% 0.012 85);
+  --color-paper-4:          oklch(91.5% 0.014 85);
+  --color-overlay:          rgba(247, 244, 237, 0.86);
+
+  /* Ink */
+  --color-ink:              oklch(23.5% 0.008 75);
+  --color-ink-2:            oklch(49% 0.010 75);
+  --color-ink-3:            oklch(54% 0.010 75);
+  --color-ink-4:            oklch(72% 0.008 75);
+  --color-ink-inverse:      oklch(98.5% 0.006 85);
+
+  /* Rules */
+  --color-rule:             oklch(89.5% 0.008 85);
+  --color-rule-2:           oklch(93.5% 0.007 85);
+
+  /* Accent */
+  --color-accent:           oklch(64% 0.128 40);
+  --color-accent-strong:    oklch(53% 0.118 40);
+  --color-accent-strong-hover: oklch(47% 0.118 40);
+  --color-accent-strong-active: oklch(42% 0.112 40);
+  --color-accent-soft:      oklch(94% 0.024 55);
+  --color-accent-border:    oklch(86% 0.045 50);
+  --color-accent-ink:       oklch(98.5% 0.006 85);
+  --color-focus:            oklch(53% 0.118 40);
+  --color-focus-ring:       rgba(176, 85, 52, 0.18);
+
+  /* Semantic */
+  --color-success:          oklch(51% 0.075 152);
+  --color-success-soft:     oklch(95% 0.02 152);
+  --color-success-rule:     oklch(88% 0.03 152);
+  --color-warning:          oklch(54% 0.10 75);
+  --color-warning-soft:     oklch(96% 0.025 82);
+  --color-warning-rule:     oklch(89% 0.045 82);
+  --color-error:            oklch(51% 0.12 28);
+  --color-error-hover:      oklch(45% 0.12 28);
+  --color-error-active:     oklch(40% 0.115 28);
+  --color-error-soft:       oklch(96% 0.018 28);
+  --color-error-rule:       oklch(89% 0.035 28);
+  --color-info:             oklch(53% 0.118 40);
+
+  /* Data visualisation */
+  --color-data-1:           oklch(62% 0.07 150);
+  --color-data-2:           oklch(64% 0.128 40);
+  --color-data-3:           oklch(68% 0.07 250);
+  --color-data-warn:        oklch(70% 0.11 70);
+
+  /* Typography */
+  --font-sans:              "Inter", -apple-system, BlinkMacSystemFont,
+                            "Segoe UI Variable Text", "Segoe UI",
+                            "PingFang SC", "HarmonyOS Sans SC",
+                            "Microsoft YaHei", sans-serif;
+  --font-mono:              "SFMono-Regular", Consolas, "Liberation Mono",
+                            Menlo, "Cascadia Code", monospace;
+  --font-display:           var(--font-sans);
+  --weight-body:            400;
+  --weight-medium:          550;
+  --weight-strong:          650;
+  --tracking-display:       -0.025em;
+  --tracking-body:          0;
+
+  /* Type scale */
+  --text-xs:                12px;
+  --text-sm:                13px;
+  --text-md:                14px;
+  --text-lg:                16px;
+  --text-xl:                20px;
+  --text-2xl:               24px;
+  --text-display:           clamp(22px, 2.6vw, 28px);
+
+  /* Spacing — 4 pt scale */
+  --space-3xs:              4px;
+  --space-2xs:              6px;
+  --space-xs:               8px;
+  --space-sm:               12px;
+  --space-md:               16px;
+  --space-lg:               20px;
+  --space-xl:               24px;
+  --space-2xl:              32px;
+  --space-3xl:              40px;
+
+  /* Radius */
+  --radius-sm:              8px;
+  --radius-md:              10px;
+  --radius-lg:              14px;
+  --radius-card:            16px;
+  --radius-pill:            999px;
+
+  /* Elevation */
+  --shadow-sm:              0 1px 2px rgba(38, 33, 26, 0.04),
+                            0 4px 12px -6px rgba(38, 33, 26, 0.08);
+  --shadow-md:              0 8px 30px -16px rgba(38, 33, 26, 0.22),
+                            0 2px 6px rgba(38, 33, 26, 0.04);
+  --shadow-lg:              0 24px 60px -28px rgba(38, 33, 26, 0.30),
+                            0 4px 12px rgba(38, 33, 26, 0.05);
+
+  /* Motion */
+  --ease-out:               cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out:            cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-short:              180ms;
+  --dur-base:               260ms;
+  --dur-long:               400ms;
+}
+
+html.dark-mode {
+  color-scheme: dark;
+
+  --color-paper:            oklch(19% 0.008 75);
+  --color-paper-2:          oklch(24% 0.008 75);
+  --color-paper-3:          oklch(27.5% 0.009 75);
+  --color-paper-4:          oklch(31% 0.010 75);
+  --color-overlay:          rgba(23, 22, 20, 0.88);
+
+  --color-ink:              oklch(94% 0.006 85);
+  --color-ink-2:            oklch(74% 0.008 80);
+  --color-ink-3:            oklch(63% 0.008 80);
+  --color-ink-4:            oklch(48% 0.008 78);
+  --color-ink-inverse:      oklch(20% 0.010 60);
+
+  --color-rule:             oklch(33% 0.008 75);
+  --color-rule-2:           oklch(29% 0.007 75);
+
+  --color-accent:           oklch(68% 0.12 40);
+  --color-accent-strong:    oklch(72% 0.11 42);
+  --color-accent-strong-hover: oklch(77% 0.10 45);
+  --color-accent-strong-active: oklch(64% 0.128 40);
+  --color-accent-soft:      oklch(30% 0.035 45);
+  --color-accent-border:    oklch(40% 0.055 45);
+  --color-accent-ink:       oklch(20% 0.010 60);
+  --color-focus:            oklch(72% 0.11 42);
+  --color-focus-ring:       rgba(224, 134, 99, 0.24);
+
+  --color-success:          oklch(78% 0.08 150);
+  --color-success-soft:     rgba(134, 199, 156, 0.12);
+  --color-success-rule:     rgba(134, 199, 156, 0.30);
+  --color-warning:          oklch(78% 0.09 80);
+  --color-warning-soft:     rgba(227, 182, 102, 0.12);
+  --color-warning-rule:     rgba(227, 182, 102, 0.30);
+  --color-error:            oklch(74% 0.10 25);
+  --color-error-hover:      oklch(80% 0.09 25);
+  --color-error-active:     oklch(68% 0.11 25);
+  --color-error-soft:       rgba(232, 139, 129, 0.12);
+  --color-error-rule:       rgba(232, 139, 129, 0.32);
+  --color-info:             oklch(72% 0.11 42);
+
+  --color-data-1:           oklch(70% 0.07 150);
+  --color-data-2:           oklch(68% 0.12 40);
+  --color-data-3:           oklch(72% 0.06 250);
+  --color-data-warn:        oklch(76% 0.10 72);
+
+  --shadow-sm:              0 1px 2px rgba(0, 0, 0, 0.32),
+                            0 4px 14px -8px rgba(0, 0, 0, 0.45);
+  --shadow-md:              0 12px 40px -18px rgba(0, 0, 0, 0.70),
+                            0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-lg:              0 30px 80px -32px rgba(0, 0, 0, 0.85),
+                            0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+/* Compatibility layer consumed by the existing pages. */
+:root,
+html.dark-mode {
+  --ant-font:               var(--font-sans);
+  --ant-font-code:          var(--font-mono);
+
+  --ant-primary:            var(--color-accent-strong);
+  --ant-primary-hover:      var(--color-accent-strong-hover);
+  --ant-primary-active:     var(--color-accent-strong-active);
+  --ant-primary-bg:         var(--color-accent-soft);
+  --ant-primary-border:     var(--color-accent-border);
+  --ant-primary-fill:       var(--color-accent-strong);
+  --ant-primary-fill-hover: var(--color-accent-strong-hover);
+  --ant-primary-fill-active: var(--color-accent-strong-active);
+  --ant-primary-fill-ink:   var(--color-accent-ink);
+  --ant-accent:             var(--color-accent);
+  --ant-accent-soft:        var(--color-accent-soft);
+
+  --ant-success:            var(--color-success);
+  --ant-success-bg:         var(--color-success-soft);
+  --ant-success-border:     var(--color-success-rule);
+  --ant-warning:            var(--color-warning);
+  --ant-warning-bg:         var(--color-warning-soft);
+  --ant-warning-border:     var(--color-warning-rule);
+  --ant-error:              var(--color-error);
+  --ant-error-hover:        var(--color-error-hover);
+  --ant-error-active:       var(--color-error-active);
+  --ant-error-bg:           var(--color-error-soft);
+  --ant-error-border:       var(--color-error-rule);
+  --ant-info:               var(--color-info);
+
+  --ant-text:               var(--color-ink);
+  --ant-text-secondary:     var(--color-ink-2);
+  --ant-text-tertiary:      var(--color-ink-3);
+  --ant-text-quaternary:    var(--color-ink-4);
+
+  --ant-border:             var(--color-rule);
+  --ant-border-secondary:   var(--color-rule-2);
+  --ant-bg-layout:          var(--color-paper);
+  --ant-bg-container:       var(--color-paper-2);
+  --ant-bg-elevated:        var(--color-paper-2);
+  --ant-fill-quaternary:    color-mix(in oklab, var(--color-ink) 2.5%, transparent);
+  --ant-fill-tertiary:      color-mix(in oklab, var(--color-ink) 4.5%, transparent);
+  --ant-fill-secondary:     color-mix(in oklab, var(--color-ink) 7.5%, transparent);
+
+  --ant-radius-sm:          var(--radius-sm);
+  --ant-radius:             var(--radius-md);
+  --ant-radius-lg:          var(--radius-lg);
+
+  --ant-shadow-sm:          var(--shadow-sm);
+  --ant-shadow:             var(--shadow-md);
+  --ant-ring:               var(--color-focus-ring);
+}
