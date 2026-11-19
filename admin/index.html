@@ -810,6 +810,11 @@
 			box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3)
 		}
 
+		.toast-warning {
+			background: var(--ant-warning);
+			box-shadow: 0 4px 15px rgba(154, 106, 31, 0.3)
+		}
+
 		/* UUID easter egg */
 		#nodeUUID {
 			cursor: pointer;
@@ -12206,6 +12211,13 @@
 			box-shadow: var(--ant-shadow);
 		}
 
+		.toast-warning {
+			background: var(--ant-warning);
+			border-color: var(--ant-warning);
+			color: #fff;
+			box-shadow: var(--ant-shadow);
+		}
+
 		/* 模态框 */
 		.modal-overlay {
 			background: rgba(0, 0, 0, 0.45);
@@ -13233,6 +13245,12 @@
 			background: var(--ant-primary);
 			border-color: var(--ant-primary);
 			color: var(--ant-primary-fill-ink);
+		}
+
+		.toast-warning {
+			background: var(--ant-warning);
+			border-color: var(--ant-warning);
+			color: var(--ant-bg-layout);
 		}
 
 		/* ---------- 弹窗 ---------- */
@@ -15441,7 +15459,7 @@
 			</div>
 			<div id="telegramStatus" class="subapi-status"></div>
 			<div class="subapi-buttons">
-				<button type="button" class="btn btn-primary btn-test-api" onclick="testTelegramConfig()">可用性验证</button>
+				<button type="button" class="btn btn-primary btn-test-api" onclick="testTelegramConfig(event)">可用性验证</button>
 				<button type="button" class="btn btn-primary btn-confirm-api" id="telegramConfirmBtn"
 					onclick="confirmTelegramConfig()" disabled>保存</button>
 				<button type="button" class="btn btn-secondary btn-cancel-api"
@@ -15510,7 +15528,7 @@
 			<!-- 按钮组 -->
 			<div class="subapi-buttons">
 				<button type="button" class="btn btn-primary btn-test-api"
-					onclick="testCloudflareConfig()">可用性验证</button>
+					onclick="testCloudflareConfig(event)">可用性验证</button>
 				<button type="button" class="btn btn-primary btn-confirm-api" id="cloudflareConfirmBtn"
 					onclick="confirmCloudflareConfig()" disabled>保存</button>
 				<button type="button" class="btn btn-secondary btn-cancel-api"
@@ -27280,101 +27298,6 @@
 			}
 		}
 
-		function cancelEdit(section) {
-			currentConfig = JSON.parse(JSON.stringify(originalConfig));
-
-			// 只重置该模块的值，不调用 renderUI 以保持展开状态
-			if (section === 'sub') {
-				const local = currentConfig.优选订阅生成?.local ?? true;
-				const randomIP = currentConfig.优选订阅生成?.本地IP库?.随机IP ?? true;
-
-				if (!local) {
-					document.getElementById('ipMode').value = 'generator';
-					document.getElementById('generatorURL').value = currentConfig.优选订阅生成?.SUB || '';
-				} else if (randomIP) {
-					document.getElementById('ipMode').value = 'random';
-					document.getElementById('randomCount').value = currentConfig.优选订阅生成?.本地IP库?.随机数量 || 16;
-					// 设置指定端口
-					if (currentConfig.优选订阅生成?.本地IP库?.指定端口 !== undefined) {
-						document.getElementById('specifiedPort').value = currentConfig.优选订阅生成.本地IP库.指定端口;
-					}
-				} else {
-					document.getElementById('ipMode').value = 'custom';
-					// ADD.txt 由紧随其后的 updateIPMode() 统一加载，此处不再重复调用，避免重复请求
-				}
-				updateIPMode();
-			} else if (section === 'config') {
-				document.getElementById('subName').value = currentConfig.优选订阅生成?.SUBNAME || '';
-				document.getElementById('nodeHost').value = currentConfig.HOST || '';
-				document.getElementById('nodeUUID').value = currentConfig.UUID || '';
-				document.getElementById('nodePATH').value = currentConfig.PATH || '';
-				syncSSProtocolSettingsFromConfig();
-				document.getElementById('protocol').value = currentConfig.协议类型 || 'vless';
-				syncTransportSettingsFromConfig();
-				document.getElementById('skipVerify').checked = currentConfig.跳过证书验证 || false;
-
-				// 处理PATH字段的只读状态
-				const nodePathInput = document.getElementById('nodePATH');
-				if (currentConfig['完整节点路径'] !== undefined) {
-					nodePathInput.removeAttribute('readonly');
-					nodePathInput.title = '节点的伪装路径';
-					nodePathInput.onchange = handlePathChange;
-				} else {
-					nodePathInput.setAttribute('readonly', '');
-					nodePathInput.title = '节点的伪装路径 仅可通过 \'PATH\'环境变量 进行修改';
-					nodePathInput.onchange = null;
-				}
-
-				// 重置随机路径（如果字段存在）
-				if (currentConfig['随机路径'] !== undefined) {
-					document.getElementById('randomPath').checked = currentConfig['随机路径'] || false;
-				}
-
-				// 重置启用0RTT（如果字段存在）
-				if (currentConfig['启用0RTT'] !== undefined) {
-					document.getElementById('enable0RTT').checked = currentConfig['启用0RTT'] || false;
-				}
-
-				// 重置TLS分片（如果字段存在）
-				if (currentConfig['TLS分片'] !== undefined) {
-					document.getElementById('tlsFragmentShadowrocket').checked = currentConfig['TLS分片'] === 'Shadowrocket';
-					document.getElementById('tlsFragmentHapp').checked = currentConfig['TLS分片'] === 'Happ';
-				}
-
-				// 重置ECH（如果字段存在）
-				if (currentConfig['ECH'] !== undefined) {
-					document.getElementById('enableECH').checked = currentConfig['ECH'] || false;
-
-					// 重置ECHConfig的下拉框
-					populateEchDNSSelect();
-					populateEchSNISelect();
-				}
-
-				updateProtocol();
-			} else if (section === 'ech') {
-				// 重置ECH设置
-				if (currentConfig['ECH'] !== undefined) {
-					document.getElementById('enableECH').checked = currentConfig['ECH'] || false;
-
-					// 重置ECHConfig的下拉框
-					populateEchDNSSelect();
-					populateEchSNISelect();
-				}
-			} else if (section === 'proxy') {
-				applyProxyConfigToForm();
-			} else if (section === 'convert') {
-				document.getElementById('subAPI').value = currentConfig.订阅转换配置?.SUBAPI || '';
-				document.getElementById('subConfig').value = currentConfig.订阅转换配置?.SUBCONFIG || '';
-				document.getElementById('emoji').checked = currentConfig.订阅转换配置?.SUBEMOJI || false;
-				syncSubListOption();
-				// 重新填充下拉框以恢复正确的选中状态
-				populateSubConfigSelect();
-			}
-
-			modifiedSections.delete(section);
-			updateButtonStates();
-		}
-
 		// 保存模块展开/折叠状态到 localStorage
 		function saveModuleStates() {
 			const states = {};
@@ -31402,27 +31325,6 @@
 			}
 		}
 
-		// 清除 Telegram 配置
-		async function clearTelegramConfig() {
-			if (confirm('确定要清除 Telegram 配置吗？')) {
-				currentConfig.TG = {
-					BotToken: null,
-					ChatID: null,
-					启用: false
-				};
-
-				try {
-					await saveConfigToServer('notification');
-					showToast('Telegram 配置已清除', 'success');
-					updateTelegramButtonStates(false);
-					const telegramCheckbox = document.getElementById('telegramEnabled');
-					telegramCheckbox.disabled = true;
-					telegramCheckbox.checked = false;
-				} catch (error) {
-					showToast('清除配置失败: ' + error.message, 'error');
-				}
-			}
-		}
 
 		// 更新 Cloudflare 按钮状态和颜色
 		function updateCloudflareButtonStates(isConfigured) {
@@ -31447,23 +31349,6 @@
 			}
 		}
 
-		// 清除 Cloudflare 配置
-		async function clearCloudflareConfig() {
-			if (confirm('确定要清除 Cloudflare 配置吗？')) {
-				currentConfig.CF = {
-					Usage: null,
-					启用: false
-				};
-
-				try {
-					await saveConfigToServer('notification');
-					showToast('Cloudflare 配置已清除', 'success');
-					updateCloudflareButtonStates(false);
-				} catch (error) {
-					showToast('清除配置失败: ' + error.message, 'error');
-				}
-			}
-		}
 
 		// 打开 TelegramBot 配置模态框
 		function openTelegramConfigModal() {
@@ -31487,7 +31372,7 @@
 		}
 
 		// 测试 TelegramBot 连接
-		async function testTelegramConfig() {
+		async function testTelegramConfig(event) {
 			const token = document.getElementById('telegramBotToken').value.trim();
 			const chatID = document.getElementById('telegramChatID').value.trim();
 			const statusEl = document.getElementById('telegramStatus');
@@ -31728,7 +31613,7 @@
 		}
 
 		// 测试 Cloudflare 连接
-		async function testCloudflareConfig() {
+		async function testCloudflareConfig(event) {
 			const method = document.getElementById('cloudflareAuthMethod').value;
 			let email = '', globalAPIKey = '', accountID = '', apiToken = '', usageAPI = '';
 
@@ -31948,7 +31833,6 @@
 		}
 
 		// 清除 Telegram 配置
-		// 清除 Telegram 配置
 		function clearTelegramConfig() {
 			document.getElementById('clearTelegramModal').classList.add('show');
 		}
@@ -32040,6 +31924,10 @@
 					} else if (randomIP) {
 						document.getElementById('ipMode').value = 'random';
 						document.getElementById('randomCount').value = currentConfig.优选订阅生成?.本地IP库?.随机数量 || 16;
+						// 设置指定端口
+						if (currentConfig.优选订阅生成?.本地IP库?.指定端口 !== undefined) {
+							document.getElementById('specifiedPort').value = currentConfig.优选订阅生成.本地IP库.指定端口;
+						}
 					} else {
 						document.getElementById('ipMode').value = 'custom';
 						// ADD.txt 由紧随其后的 updateIPMode() 统一加载，此处不再重复调用，避免重复请求
@@ -32054,10 +31942,52 @@
 					document.getElementById('protocol').value = currentConfig.协议类型 || 'vless';
 					syncTransportSettingsFromConfig();
 					document.getElementById('skipVerify').checked = currentConfig.跳过证书验证 || false;
+
+					// 处理PATH字段的只读状态
+					const nodePathInput = document.getElementById('nodePATH');
+					if (currentConfig['完整节点路径'] !== undefined) {
+						nodePathInput.removeAttribute('readonly');
+						nodePathInput.title = '节点的伪装路径';
+						nodePathInput.onchange = handlePathChange;
+					} else {
+						nodePathInput.setAttribute('readonly', '');
+						nodePathInput.title = '节点的伪装路径 仅可通过 \'PATH\'环境变量 进行修改';
+						nodePathInput.onchange = null;
+					}
+
+					// 重置随机路径（如果字段存在）
+					if (currentConfig['随机路径'] !== undefined) {
+						document.getElementById('randomPath').checked = currentConfig['随机路径'] || false;
+					}
+
+					// 重置启用0RTT（如果字段存在）
+					if (currentConfig['启用0RTT'] !== undefined) {
+						document.getElementById('enable0RTT').checked = currentConfig['启用0RTT'] || false;
+					}
+
+					// 重置TLS分片（如果字段存在）
+					if (currentConfig['TLS分片'] !== undefined) {
+						document.getElementById('tlsFragmentShadowrocket').checked = currentConfig['TLS分片'] === 'Shadowrocket';
+						document.getElementById('tlsFragmentHapp').checked = currentConfig['TLS分片'] === 'Happ';
+					}
+
+					// 重置ECH（如果字段存在）
+					if (currentConfig['ECH'] !== undefined) {
+						document.getElementById('enableECH').checked = currentConfig['ECH'] || false;
+						populateEchDNSSelect();
+						populateEchSNISelect();
+					}
 					updateProtocol();
 					syncFingerprintSelectFromConfig();
 					syncALPNSelectFromConfig();
 					syncXmuxFromConfig();
+				} else if (section === 'ech') {
+					// 重置ECH设置（独立模块，配置模块的取消也会顺带复位，见上一个分支）
+					if (currentConfig['ECH'] !== undefined) {
+						document.getElementById('enableECH').checked = currentConfig['ECH'] || false;
+						populateEchDNSSelect();
+						populateEchSNISelect();
+					}
 				} else if (section === 'proxy') {
 					applyProxyConfigToForm();
 				} else if (section === 'convert') {
@@ -32065,6 +31995,8 @@
 					document.getElementById('subConfig').value = currentConfig.订阅转换配置?.SUBCONFIG || '';
 					document.getElementById('emoji').checked = currentConfig.订阅转换配置?.SUBEMOJI || false;
 					syncSubListOption();
+					// 重新填充下拉框以恢复正确的选中状态
+					populateSubConfigSelect();
 				}
 			}
 
@@ -33510,10 +33442,6 @@
 				setNetworkFieldError('ipip-ip', '加载失败');
 				clearNetworkFieldValue('ipip-country');
 				applyNetworkCardFlag('ipip-country');
-				const ipipCityElement = document.getElementById('ipip-city');
-				if (ipipCityElement) {
-					ipipCityElement.textContent = '';
-				}
 				setStatus('status-ipip', 'error');
 				console.error('国内测试 所有测试源都失败:', error);
 				return;
