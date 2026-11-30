@@ -14157,13 +14157,33 @@
 					</div>
 				</div>
 				<div class="form-group">
-					<label for="bridgeLink">飞机桥接链接（Telegram）</label>
+					<label for="tgWebProxyImport">飞机桥接链接（Telegram）</label>
 					<div class="input-wrapper subscription-link-wrapper">
-						<input type="text" id="bridgeLink" title="飞机桥接链接（Telegram）" readonly>
+						<input type="text" id="tgWebProxyImport" title="tg://webproxy 深度链接：点「唤起导入」直接加进本地 Telegram 客户端" readonly>
+						<div class="btn-container">
+							<button type="button" class="btn btn-primary" onclick="invokeTGWebProxy('tgWebProxyImport')">📲 唤起导入</button>
+							<button type="button" class="btn btn-qrcode" onclick="showQRCode('tgWebProxyImport')">📱二维码</button>
+							<button type="button" class="btn btn-secondary" onclick="copySubscription('tgWebProxyImport')">复制</button>
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="tgWebProxyShare">飞机桥接分享链接（t.me）</label>
+					<div class="input-wrapper subscription-link-wrapper">
+						<input type="text" id="tgWebProxyShare" title="https://t.me/webproxy 分享链接：发给别人或扫码导入" readonly>
+						<div class="btn-container">
+							<button type="button" class="btn btn-qrcode" onclick="showQRCode('tgWebProxyShare')">📱二维码</button>
+							<button type="button" class="btn btn-secondary" onclick="copySubscription('tgWebProxyShare')">复制</button>
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="bridgeLink">飞机桥接直连页（调试）</label>
+					<div class="input-wrapper subscription-link-wrapper">
+						<input type="text" id="bridgeLink" title="服务端 HMAC 推导的 ?bridge= 页面直链，仅用于排查桥接分支是否生效" readonly>
 						<div class="btn-container">
 							<button type="button" class="btn btn-qrcode" onclick="showQRCode('bridgeLink')">📱二维码</button>
-							<button type="button" class="btn btn-primary"
-								onclick="copySubscription('bridgeLink')">复制桥接</button>
+							<button type="button" class="btn btn-secondary" onclick="copySubscription('bridgeLink')">复制直链</button>
 						</div>
 					</div>
 				</div>
@@ -24204,6 +24224,17 @@
 					输入框.placeholder = '桥接链接不可用：需 HTTPS 安全上下文与有效 UUID';
 				}
 			})(currentConfig.UUID);
+			// TG WEB 代理（上游官方入口）：用户手里的是 server + secret，secret = 'dd' + UUID 去横杠，
+			// 与 Worker 侧 parseSecret 同形；tg:// 唤起本地客户端，https://t.me/ 用于分享与扫码。
+			const 桥接密钥 = ('dd' + String(currentConfig.UUID || '').replace(/-/g, '')).toLowerCase();
+			const 密钥合法 = /^[0-9a-f]{32}$/.test(桥接密钥.slice(2));
+			const 桥接查询 = `server=${encodeURIComponent(window.location.hostname)}&secret=${encodeURIComponent(桥接密钥)}`;
+			for (const [桥接框, 桥接前缀] of [['tgWebProxyImport', 'tg://webproxy?'], ['tgWebProxyShare', 'https://t.me/webproxy?']]) {
+				const 元素 = document.getElementById(桥接框);
+				if (!元素) continue;
+				元素.value = 密钥合法 ? 桥接前缀 + 桥接查询 : '';
+				元素.placeholder = 密钥合法 ? '' : '需先配置有效 UUID';
+			}
 
 			// 编辑订阅生成
 			const local = currentConfig.优选订阅生成?.local ?? true;
@@ -26242,6 +26273,31 @@
 			}).catch(() => {
 				showToast('复制失败', 'error');
 			});
+		}
+
+		// 唤起本地 Telegram：tg://webproxy 需客户端支持（上游注明通常由 Telegram Desktop dev 版提供）。
+		// 走隐藏 a 的 click 而不是直接改 location，唤起失败时不至于把后台页面一起带走。
+		function invokeTGWebProxy(elementId) {
+			const element = document.getElementById(elementId);
+			const 链接 = element ? String(element.value || '').trim() : '';
+			if (!链接.startsWith('tg://webproxy?')) {
+				showToast('缺少 UUID，无法生成 TG WEB 代理链接', 'error');
+				return;
+			}
+			const 触发 = document.createElement('a');
+			触发.href = 链接;
+			触发.rel = 'noopener';
+			触发.style.display = 'none';
+			document.body.appendChild(触发);
+			try {
+				触发.click();
+				showToast('正在唤起 Telegram…', 'info');
+			} catch (唤起错误) {
+				console.warn('[TG Web Proxy] 唤起失败，回退到 location 跳转:', 唤起错误);
+				window.location.href = 链接;
+			} finally {
+				触发.remove();
+			}
 		}
 
 		function handleTLSFragmentChange(type) {
