@@ -14156,6 +14156,17 @@
 						</div>
 					</div>
 				</div>
+				<div class="form-group">
+					<label for="bridgeLink">飞机桥接链接（Telegram）</label>
+					<div class="input-wrapper subscription-link-wrapper">
+						<input type="text" id="bridgeLink" title="飞机桥接链接（Telegram）" readonly>
+						<div class="btn-container">
+							<button type="button" class="btn btn-qrcode" onclick="showQRCode('bridgeLink')">📱二维码</button>
+							<button type="button" class="btn btn-primary"
+								onclick="copySubscription('bridgeLink')">复制桥接</button>
+						</div>
+					</div>
+				</div>
 				<div class="module-content">
 					<div class="form-group">
 						<label for="base64Link">Base64订阅</label>
@@ -24175,6 +24186,24 @@
 			document.getElementById('base64Link').value = `https://${host}/sub?token=${token}&b64`;
 			document.getElementById('clashLink').value = `https://${host}/sub?token=${token}&clash`;
 			document.getElementById('singboxLink').value = `https://${host}/sub?token=${token}&sb`;
+			// 飞机桥接（上游 2026-11-24 引入）：?bridge= 由服务端 HMAC-SHA256(SECRET, 握手标签+host) 推导，
+			// 人工拼不出来，所以在这里现算展示；SECRET = 'dd' + userID，与 Worker 侧派生方式一致。
+			(async (桥接UID) => {
+				const 输入框 = document.getElementById('bridgeLink');
+				if (!输入框) return;
+				const 桥接主机 = window.location.hostname;
+				try {
+					const 口令 = ('dd' + String(桥接UID || '').replace(/-/g, '')).toLowerCase();
+					if (!/^(?:[0-9a-f]{32}|(?:dd|ee|ef)[0-9a-f]{32})$/.test(口令)) throw new Error('UUID 形态不符');
+					const 密钥字节 = Uint8Array.from({ length: 口令.length / 2 }, (_, i) => Number.parseInt(口令.slice(i * 2, i * 2 + 2), 16));
+					const 密钥 = await crypto.subtle.importKey('raw', 密钥字节, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+					const 摘要 = new Uint8Array(await crypto.subtle.sign('HMAC', 密钥, new TextEncoder().encode('tdesktop-web-proxy-bridge-v1\n' + 桥接主机)));
+					输入框.value = `https://${桥接主机}/?bridge=` + btoa(String.fromCharCode(...摘要)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+				} catch (桥接错误) {
+					输入框.value = '';
+					输入框.placeholder = '桥接链接不可用：需 HTTPS 安全上下文与有效 UUID';
+				}
+			})(currentConfig.UUID);
 
 			// 编辑订阅生成
 			const local = currentConfig.优选订阅生成?.local ?? true;
